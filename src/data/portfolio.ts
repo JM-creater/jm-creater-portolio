@@ -43,11 +43,28 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export type CredentialGroup = 'latest' | 'earlier';
+export type CertificationGroup = CredentialGroup;
+
 export interface CredentialItem {
   title: string;
   issuer: string;
   date: string;
 }
+
+export interface GroupedCredentialItem extends CredentialItem {
+  group: CredentialGroup;
+}
+
+export type CertificationItem = GroupedCredentialItem;
+export type AwardItem = GroupedCredentialItem;
+
+export interface CredentialGroupSection {
+  id: CredentialGroup;
+  label: string;
+}
+
+export type CertificationGroupSection = CredentialGroupSection;
 
 export const PROFILE = {
   name: 'Joseph Martin T. Garado',
@@ -266,48 +283,84 @@ export const EDUCATION = {
   ],
 };
 
-export const CERTIFICATIONS: CredentialItem[] = [
+export const CERTIFICATION_GROUPS: CertificationGroupSection[] = [
+  { id: 'latest', label: 'Latest Certifications' },
+  { id: 'earlier', label: 'Earlier Certifications' },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: 'AWS Certified Cloud Practitioner (CLF-C02)',
+    issuer: 'TESDA · Amazon Web Services',
+    date: 'December 2026',
+    group: 'latest',
+  },
+  {
+    title: 'Academy Accreditation - AI Agent Fundamentals',
+    issuer: 'Databricks',
+    date: 'December 2026',
+    group: 'latest',
+  },
   {
     title: 'JavaScript Essentials 2',
     issuer: 'Cisco',
     date: 'June 2024',
+    group: 'earlier',
   },
   {
     title: 'Accenture Technology Academy',
     issuer: 'Accenture in the Philippines',
     date: 'May 2024',
+    group: 'earlier',
   },
   {
     title: 'JavaScript Essentials 1',
     issuer: 'Cisco',
     date: 'May 2024',
+    group: 'earlier',
   },
   {
     title: 'Hackathon Competition',
     issuer: 'University of Cebu',
     date: 'April 2024',
+    group: 'earlier',
   },
   {
     title: 'Frontend Fundamentals Bootcamp',
     issuer: 'OneCodeCamp',
     date: 'April 2024',
+    group: 'earlier',
   },
   {
     title: 'Alliance Jumpstart Program',
     issuer: 'Alliance Software Inc.',
     date: 'December 2023',
+    group: 'earlier',
   },
 ];
 
-export const AWARDS: CredentialItem[] = [
+export const AWARD_GROUPS: CredentialGroupSection[] = [
+  { id: 'latest', label: 'Latest Awards' },
+  { id: 'earlier', label: 'Earlier Awards' },
+];
+
+export const AWARDS: AwardItem[] = [
+  {
+    title: 'Promoted to Associate Technical Specialist I',
+    issuer: 'Alliance Software Inc.',
+    date: 'February 2026',
+    group: 'latest',
+  },
   {
     title: "Dean's Lister",
     issuer: 'University of Cebu',
     date: '2021 – 2023',
+    group: 'earlier',
   },
   {
     title: 'Service Award – Public Information Officer (PIO)',
     issuer: 'Philippine Society of Information Technology Students (PSITS)',
     date: '2021 – 2023',
+    group: 'earlier',
   },
 ];

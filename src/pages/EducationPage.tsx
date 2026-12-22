@@ -1,6 +1,6 @@
 import { Award, BadgeCheck, Github, GraduationCap } from 'lucide-react';
 import { Reveal, SectionHeading } from '../components/MotionPrimitives';
-import { AWARDS, CERTIFICATIONS, EDUCATION } from '../data/portfolio';
+import { AWARDS, AWARD_GROUPS, CERTIFICATIONS, CERTIFICATION_GROUPS, EDUCATION } from '../data/portfolio';
 
 export function EducationPage() {
   return (
@@ -14,12 +14,12 @@ export function EducationPage() {
         <div className="stack-col">
           <Reveal className="card">
             <div className="exp-header">
-              <div>
+              <div style={{ minInlineSize: 0 }}>
                 <h3
                   className="exp-company"
                   style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}
                 >
-                  <GraduationCap size={20} />
+                  <GraduationCap size={20} style={{ flexShrink: 0 }} />
                   {EDUCATION.degree}
                 </h3>
                 <p className="item-meta" style={{ marginBlockStart: '0.3rem' }}>
@@ -60,21 +60,33 @@ export function EducationPage() {
                   className="exp-company"
                   style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}
                 >
-                  <BadgeCheck size={20} />
+                  <BadgeCheck size={20} style={{ flexShrink: 0 }} />
                   Certifications
                 </h3>
               </div>
 
-              <div className="item-list">
-                {CERTIFICATIONS.map((cert) => (
-                  <div key={cert.title} className="item-row">
-                    <div>
-                      <p className="item-title">{cert.title}</p>
-                      <p className="item-meta">{cert.issuer}</p>
+              <div className="cert-groups">
+                {CERTIFICATION_GROUPS.map((group) => {
+                  const items = CERTIFICATIONS.filter((cert) => cert.group === group.id);
+                  if (items.length === 0) return null;
+
+                  return (
+                    <div key={group.id} className="cert-group">
+                      <h4 className="cert-group-heading">{group.label}</h4>
+                      <div className="item-list">
+                        {items.map((cert) => (
+                          <div key={`${cert.group}-${cert.title}`} className="item-row">
+                            <div className="item-content">
+                              <p className="item-title">{cert.title}</p>
+                              <p className="item-meta">{cert.issuer}</p>
+                            </div>
+                            <span className="item-date">{cert.date}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <span className="item-date">{cert.date}</span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </Reveal>
 
@@ -84,21 +96,33 @@ export function EducationPage() {
                   className="exp-company"
                   style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}
                 >
-                  <Award size={20} />
+                  <Award size={20} style={{ flexShrink: 0 }} />
                   Awards
                 </h3>
               </div>
 
-              <div className="item-list">
-                {AWARDS.map((award) => (
-                  <div key={award.title} className="item-row">
-                    <div>
-                      <p className="item-title">{award.title}</p>
-                      <p className="item-meta">{award.issuer}</p>
+              <div className="cert-groups">
+                {AWARD_GROUPS.map((group) => {
+                  const items = AWARDS.filter((award) => award.group === group.id);
+                  if (items.length === 0) return null;
+
+                  return (
+                    <div key={group.id} className="cert-group">
+                      <h4 className="cert-group-heading">{group.label}</h4>
+                      <div className="item-list">
+                        {items.map((award) => (
+                          <div key={`${award.group}-${award.title}`} className="item-row">
+                            <div className="item-content">
+                              <p className="item-title">{award.title}</p>
+                              <p className="item-meta">{award.issuer}</p>
+                            </div>
+                            <span className="item-date">{award.date}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <span className="item-date">{award.date}</span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </Reveal>
           </div>
