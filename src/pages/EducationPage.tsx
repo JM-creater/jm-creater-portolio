@@ -1,8 +1,12 @@
-import { Award, BadgeCheck, Github, GraduationCap } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Award, BadgeCheck, ChevronDown, Github, GraduationCap } from 'lucide-react';
 import { Reveal, SectionHeading } from '../components/MotionPrimitives';
 import { AWARDS, AWARD_GROUPS, CERTIFICATIONS, CERTIFICATION_GROUPS, EDUCATION } from '../data/portfolio';
 
 export function EducationPage() {
+  const [showEarlierCerts, setShowEarlierCerts] = useState(false);
+
   return (
     <section className="section">
       <div className="container">
@@ -70,20 +74,73 @@ export function EducationPage() {
                   const items = CERTIFICATIONS.filter((cert) => cert.group === group.id);
                   if (items.length === 0) return null;
 
+                  const isCollapsible = group.id === 'earlier';
+                  const isOpen = !isCollapsible || showEarlierCerts;
+
                   return (
                     <div key={group.id} className="cert-group">
-                      <h4 className="cert-group-heading">{group.label}</h4>
-                      <div className="item-list">
-                        {items.map((cert) => (
-                          <div key={`${cert.group}-${cert.title}`} className="item-row">
-                            <div className="item-content">
-                              <p className="item-title">{cert.title}</p>
-                              <p className="item-meta">{cert.issuer}</p>
+                      {isCollapsible ? (
+                        <h4 className="cert-group-heading-wrap">
+                          <button
+                            type="button"
+                            className="cert-group-toggle"
+                            onClick={() => setShowEarlierCerts((prev) => !prev)}
+                            aria-expanded={showEarlierCerts}
+                            aria-controls="earlier-certifications-list"
+                          >
+                            <span className="cert-group-heading">{group.label}</span>
+                            <span className="cert-group-toggle-meta">
+                              <span>{showEarlierCerts ? 'Hide' : `Show ${items.length}`}</span>
+                              <ChevronDown
+                                size={14}
+                                className={`cert-group-chevron${showEarlierCerts ? ' is-open' : ''}`}
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </button>
+                        </h4>
+                      ) : (
+                        <h4 className="cert-group-heading">{group.label}</h4>
+                      )}
+
+                      {isCollapsible ? (
+                        <AnimatePresence initial={false}>
+                          {isOpen ? (
+                            <motion.div
+                              id="earlier-certifications-list"
+                              className="cert-collapse-wrap"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                              <div className="item-list cert-collapse-list">
+                                {items.map((cert) => (
+                                  <div key={`${cert.group}-${cert.title}`} className="item-row">
+                                    <div className="item-content">
+                                      <p className="item-title">{cert.title}</p>
+                                      <p className="item-meta">{cert.issuer}</p>
+                                    </div>
+                                    <span className="item-date">{cert.date}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </motion.div>
+                          ) : null}
+                        </AnimatePresence>
+                      ) : (
+                        <div className="item-list">
+                          {items.map((cert) => (
+                            <div key={`${cert.group}-${cert.title}`} className="item-row">
+                              <div className="item-content">
+                                <p className="item-title">{cert.title}</p>
+                                <p className="item-meta">{cert.issuer}</p>
+                              </div>
+                              <span className="item-date">{cert.date}</span>
                             </div>
-                            <span className="item-date">{cert.date}</span>
-                          </div>
-                        ))}
-                      </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
