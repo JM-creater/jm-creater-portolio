@@ -302,6 +302,30 @@ export const CERTIFICATIONS: CertificationItem[] = [
     group: 'latest',
   },
   {
+    title: 'Academy Accreditation - Azure Databricks Platform Architect',
+    issuer: 'Databricks',
+    date: 'December 2026',
+    group: 'latest',
+  },
+  {
+    title: 'SQL (Basic) Certificate',
+    issuer: 'HackerRank',
+    date: 'December 2026',
+    group: 'latest',
+  },
+  {
+    title: 'SQL (Intermediate) Certificate',
+    issuer: 'HackerRank',
+    date: 'December 2026',
+    group: 'latest',
+  },
+  {
+    title: 'SQL (Advanced) Certificate',
+    issuer: 'HackerRank',
+    date: 'December 2026',
+    group: 'latest',
+  },
+  {
     title: 'JavaScript Essentials 2',
     issuer: 'Cisco',
     date: 'June 2024',
